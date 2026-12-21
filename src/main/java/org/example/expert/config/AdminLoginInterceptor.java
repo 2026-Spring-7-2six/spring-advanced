@@ -3,6 +3,7 @@ package org.example.expert.config;
 import java.io.IOException;
 import java.time.LocalDateTime;
 
+import org.example.expert.domain.common.exception.ForbiddenException;
 import org.example.expert.domain.user.enums.UserRole;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
@@ -22,8 +23,7 @@ public class AdminLoginInterceptor implements HandlerInterceptor {
         String role = (String) request.getAttribute("userRole");
         if (!UserRole.ADMIN.name().equals(role)) {
             log.warn("관리자 권한 없음 - userRole: {}, 요청 시각: {}, 요청 URL: {}", role, nowTime, path);
-            response.sendError(HttpServletResponse.SC_FORBIDDEN, "관리자 권한이 없습니다.");
-            return false;
+            throw new ForbiddenException("관리자 권한이 없습니다.");
         }
         log.info("관리자 확인 완료, 요청 시각: {}, 요청 URL: {}", nowTime, path);
         return true;
