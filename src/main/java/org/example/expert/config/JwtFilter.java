@@ -38,7 +38,7 @@ public class JwtFilter implements Filter {
 
         String bearerJwt = httpRequest.getHeader("Authorization");
 
-        if (bearerJwt == null) {
+        if (bearerJwt == null || !bearerJwt.startsWith("Bearer")) {
             log.warn("인증 헤더 누락: URI={}", url);
             sendErrorResponse(httpResponse, HttpStatus.UNAUTHORIZED, "인증이 필요합니다.");
             return;
