@@ -61,3 +61,7 @@ Spring 심화 코드 개선 과제
 2. **에러 응답 형식 불일치**
    - **문제**: JwtFilter와 GlobalExceptionHandler는 {status, code, message} JSON 형식으로 응답하는 반면, AdminLoginInterceptor는 response.sendError()를 사용해 Spring 기본 에러 형식으로 응답하고 있었음
    - **해결**: ForbiddenException을 추가하고 GlobalExceptionHandler에 @ExceptionHandler(ForbiddenException.class)를 등록해, Interceptor에서도 예외를 던져 동일한 403 JSON 형식으로 통일
+
+#### Lv 7. 테스트 커버리지
+
+![테스트 커버리지](https://leesix.notion.site/image/attachment%3A0b0ac1ce-420c-4686-99fd-35c24f7efaee%3Aimage.png?table=block&id=43f271ac-c494-8000-9565-f117aaacd031&spaceId=881525b6-db87-4836-8ae5-df19e8be47f5&width=690&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl)
